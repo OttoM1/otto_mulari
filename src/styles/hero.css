@@ -1,0 +1,37 @@
+.hero {
+  position: relative;
+  width: 100%;
+  margin-top: 16svh;
+  max-height: 50svh;
+  height: 50svh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding-left: 8px;
+  padding-top: 32px;
+}
+
+.hero h1 {
+  font-size: min(13.5vw, (6vw + 10svh) / 2);
+  font-family: 'Cursed Parade', Times, serif;
+  font-style: italic;
+  margin-left: min(8%, 51px);
+  font-weight: bolder;
+  color: black;
+  text-shadow: 0 3px 8px rgba(72, 72, 72, 0.54);
+}
+.hero h1 span:nth-child(11),
+.hero h1 span:nth-child(8),
+.hero h1 span:nth-child(9) {
+  color: rgb(255, 198, 148);
+}
+.hero p {
+  margin-block: 1em;
+  font-size: calc((4vw + 8.2svh) / 2);
+  font-family: 'BLACK HORSE', sans-serif;
+  font-style: italic;
+  color: rgba(0, 0, 0, 0.6);
+  font-weight: lighter;
+  margin-left: min(4%, 26px);
+  text-shadow: 0 3px 7px rgba(255, 255, 255, 0.35);
+}

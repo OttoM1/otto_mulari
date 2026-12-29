@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script>
+      document.documentElement.dataset.theme = 'dark'
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {
+        // Storage is optional.
+      }
+    </script>
+    <link rel="icon" type="image/png" sizes="192x192" href="/otto-mulari.png" />
+    <link rel="apple-touch-icon" href="/otto-mulari.png" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Otto Mulari — Frontend Developer in Oulu, Finland</title>
+    <meta name="author" content="Otto Mulari" />
+    <meta
+      name="description"
+      content="Otto Mulari designs websites and apps in Oulu, Finland. Explore GoBirdie, Cellar50 and Kontsaklubi."
+    />
+    <link rel="canonical" href="https://ottomulari.tech/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ottomulari.tech/" />
+    <meta property="og:title" content="Otto Mulari — Frontend Developer" />
+    <meta
+      property="og:description"
+      content="Selected websites and apps from Oulu, Finland. GoBirdie, Cellar50 and Kontsaklubi."
+    />
+    <meta
+      property="og:image"
+      content="https://ottomulari.tech/bonsai-night_16-9.jpg"
+    />
+    <meta property="og:image:alt" content="A bonsai tree at night" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://ottomulari.tech/bonsai-night_16-9.jpg"
+    />
+    <meta name="twitter:image:alt" content="A bonsai tree at night" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://ottomulari.tech/",
+        "name": "Otto Mulari — Frontend Developer",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://ottomulari.tech/#otto",
+          "name": "Otto Mulari",
+          "jobTitle": "Frontend Developer",
+          "url": "https://ottomulari.tech/",
+          "image": "https://ottomulari.tech/bonsai-night_16-9.jpg",
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Oulu, Finland"
+          },
+          "sameAs": [
+            "https://github.com/OttoM1",
+            "https://www.linkedin.com/in/otto-oliver-mulari/"
+          ]
+        },
+        "mentions": [
+          {
+            "@type": "WebPage",
+            "name": "GoBirdie",
+            "description": "Landing page for a golf caddie app.",
+            "url": "https://gobirdieapp.com/"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Cellar50",
+            "codeRepository": "https://github.com/OttoM1/Cellar-50_Brasserie"
+          },
+          {
+            "@type": "WebSite",
+            "name": "Kontsaklubi",
+            "description": "Website for a short-form video studio in Oulu.",
+            "url": "https://kontsaklubi.fi/"
+          }
+        ]
+      }
+    </script>
+    <link href="https://fonts.cdnfonts.com/css/black-horse" rel="stylesheet" />
+
+    <style>
+      html {
+        background: #fdfaf4;
+      }
+      #opening {
+        position: absolute;
+        inset: 0;
+        z-index: 10000;
+        display: grid;
+        place-items: center;
+        background: #fdfaf4;
+      }
+      html[data-theme="dark"], html[data-theme="dark"] #opening {
+        background: #08090b;
+      }
+      #opening span {
+        background: transparent;
+        animation: sunrise 500ms ease-out;
+      }
+      @keyframes sunrise {
+        from {
+          opacity: 0;
+          transform: translateY(6px) scale(0.9);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #opening span {
+          animation: none;
+        }
+      }
+    </style>
+    <link
+      href="https://fonts.cdnfonts.com/css/cursed-parade"
+      rel="stylesheet"
+    />
+    <noscript>
+      <style>
+        #opening,
+        #root,
+        body::before {
+          display: none !important;
+        }
+        html,
+        body {
+          height: auto !important;
+          overflow: auto !important;
+        }
+        body {
+          background: #fdfaf4 !important;
+        }
+        main {
+          padding: 2rem;
+          color: #241e19;
+        }
+        main :is(h1, h2) {
+          color: inherit;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="opening" aria-hidden="true">
+      <span></span>
+      <picture hidden>
+        <source media="(min-aspect-ratio: 4/3)" srcset="/bonsai-night_16-9.jpg" />
+        <img src="/bonsai-night_9-16.jpg" fetchpriority="high" alt="" />
+      </picture>
+    </div>
+    <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Otto Mulari</h1>
+        <p>
+          Frontend developer in Oulu, Finland. I design and build web and mobile apps.
+        </p>
+        <h2>Selected projects</h2>
+        <ul>
+          <li>
+            <a href="https://gobirdieapp.com/">GoBirdie</a> — Landing page for a
+            golf caddie app.
+          </li>
+          <li>
+            <a href="https://ottom1.github.io/Cellar-50_Brasserie/">Cellar50</a>
+            — A shared scorecard for blind wine tastings.
+          </li>
+          <li>
+            <a href="https://kontsaklubi.fi/">Kontsaklubi</a> — Website for a
+            short-form video studio in Oulu.
+          </li>
+        </ul>
+        <a href="mailto:otto.mularii@gmail.com">Email Otto</a> ·
+        <a href="https://github.com/OttoM1">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/otto-oliver-mulari/">LinkedIn</a>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

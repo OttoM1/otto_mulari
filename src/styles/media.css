@@ -1,0 +1,84 @@
+@media screen and (min-aspect-ratio: 4/3) {
+  .nav {
+    right: 2.9vw;
+  }
+  body::before {
+    background-image: url('/bonsai_16-9.png');
+    bottom: 0;
+  }
+  .lap-gradient {
+    background: linear-gradient(
+      347deg,
+      rgb(241, 237, 228) 0%,
+      rgb(245, 240, 231) 6%,
+      rgba(253, 250, 244, 0.205) 16%,
+      rgba(0, 0, 255, 0) 40%,
+      rgba(255, 255, 0, 0) 100%
+    );
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+  }
+}
+@media screen and (aspect-ratio < 4/3) {
+  #root {
+    background: transparent;
+  }
+  .nav {
+    transform: scale(1.28);
+    right: 4.9vw;
+  }
+  body {
+    background-image: url('/bonsai_9-16.jpg');
+    background-position: bottom 40px right;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  body::before {
+    background: linear-gradient(
+      to top,
+      rgb(253, 250, 244) 0%,
+      rgb(253, 250, 244) 7%,
+      rgba(253, 250, 244, 0.305) 18%,
+      rgba(0, 0, 255, 0) 40%,
+      rgba(255, 255, 0, 0) 100%
+    );
+  }
+  .lap-gradient {
+    display: none !important;
+    visibility: hidden;
+  }
+}
+
+/* Night artwork uses the same breakpoint and framing as daylight. */
+@media screen and (min-aspect-ratio: 4/3) {
+  html[data-theme='dark'] body::before {
+    background-image: url('/bonsai-night_16-9.jpg');
+    box-shadow: var(--night-shadow);
+  }
+
+  html[data-theme='dark'] .lap-gradient {
+    background: linear-gradient(
+      347deg,
+      rgb(0, 0, 0) 0%,
+      rgb(6, 6, 7) 10%,
+      rgba(7, 7, 7, 0.205) 32%,
+      rgba(0, 0, 255, 0) 40%,
+      rgba(255, 255, 0, 0) 100%
+    );
+  }
+}
+
+@media screen and (aspect-ratio < 4/3) {
+  html[data-theme='dark'] body {
+    background-image: url('/bonsai-night_9-16.jpg');
+    box-shadow: var(--night-shadow);
+  }
+
+  html[data-theme='dark'] body::before {
+    background: linear-gradient(to top, #030304, #060607 7%, #060606e3 10%, #0707073b 17%, transparent 70%);
+  }
+}

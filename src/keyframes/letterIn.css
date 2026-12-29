@@ -1,0 +1,4 @@
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(1rem) rotate(-2deg); }
+  to { opacity: 1; transform: none; }
+}

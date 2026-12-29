@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: reduce) {
+  .letter,
+  .letter.out,
+  .about,
+  .about.out,
+  body:has(.works)::before,
+  .works::before,
+  .works h2,
+  .works li,
+  .works-close,
+  .works.out::before,
+  .works.out h2,
+  .works.out li,
+  .works.out .works-close {
+    animation: none;
+    transition: none;
+    filter: none;
+    transform: none;
+    clip-path: none;
+    opacity: 1;
+  }
+}

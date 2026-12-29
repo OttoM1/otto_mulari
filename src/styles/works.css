@@ -1,0 +1,169 @@
+body:has(.works)::before {
+  filter: brightness(1.04);
+  transition: filter 0.9s ease-in-out;
+}
+
+.works {
+  position: fixed;
+  left: 8%;
+  top: 20svh;
+  z-index: 20;
+  width: min(34rem, 84vw);
+}
+
+.works::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 2.4rem;
+  width: 1px;
+  height: calc(100% - 4.2rem);
+  background: rgba(35, 33, 28, 0.28);
+  transform: scaleY(0);
+  transform-origin: top center;
+  animation: inkDrop 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) forwards 0.15s;
+}
+
+.works h2 {
+  margin: 0 0 1.4rem 1.7rem;
+  font-family: 'Cursed Parade', Times, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc((4vw + 5.2svh) / 2);
+  color: black;
+  opacity: 0;
+  animation: workIn 0.7s cubic-bezier(0.16, 0.84, 0.32, 1) forwards 0.2s;
+}
+
+.works ol {
+  margin: 0;
+  padding: 0 0 0 1.3rem;
+  list-style: none;
+}
+
+.works li {
+  margin-bottom: 1.1rem;
+  opacity: 0;
+  animation: workIn 0.7s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+}
+
+.works li:nth-child(1) {
+  animation-delay: 0.38s;
+}
+.works li:nth-child(2) {
+  animation-delay: 0.52s;
+}
+.works li:nth-child(3) {
+  animation-delay: 0.66s;
+}
+
+.works li a {
+  display: grid;
+  grid-template-columns: 2.1rem 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.7rem;
+  row-gap: 0.15rem;
+  padding: 0.85rem 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.works li span {
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding-top: 0.2rem;
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: #974216;
+}
+
+.works li strong {
+  font-family: 'BLACK HORSE', sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc((2.8vw + 3.4svh) / 2);
+  color: #ad4215;
+}
+
+.works li em {
+  font-family: 'Times New Roman', Times, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: #53453c;
+}
+
+.works-close {
+  display: block;
+  margin: 1.1rem 0 0 auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: 'BLACK HORSE', sans-serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: #974216;
+  cursor: pointer;
+  opacity: 0;
+  animation: workIn 0.6s ease forwards 0.82s;
+}
+
+.works.out::before {
+  transform-origin: bottom center;
+  animation: inkRise 0.7s ease forwards;
+}
+
+.works.out h2,
+.works.out li,
+.works.out .works-close {
+  animation: workOut 0.55s ease forwards;
+}
+
+.works.out li:nth-child(1) {
+  animation-delay: 0.16s;
+}
+.works.out li:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.works.out li:nth-child(3) {
+  animation-delay: 0s;
+}
+.works.out h2 {
+  animation-delay: 0.24s;
+}
+.works.out .works-close {
+  animation-delay: 0s;
+}
+
+@media (max-height: 520px) {
+  .works {
+    top: 16svh;
+    max-height: 82svh;
+    overflow-y: auto;
+  }
+
+  .works h2 {
+    margin-bottom: 0.4rem;
+  }
+
+  .works-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 0;
+  }
+
+  .works li {
+    margin: 0;
+  }
+
+  .works li a {
+    padding-block: 0.4rem;
+  }
+}

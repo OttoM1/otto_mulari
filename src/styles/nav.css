@@ -1,0 +1,69 @@
+.nav {
+  position: fixed;
+  top: 3.4svh;
+  width: calc((6vw + 6.8svh) / 2);
+  height: calc((3.6vw + 4.4svh) / 2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  border: none;
+  background: transparent;
+  z-index: 9999;
+  cursor: pointer;
+}
+.nav span {
+  width: 100%;
+  height: 14%;
+  background: black;
+  border-radius: 50%;
+  opacity: 0;
+}
+.nav.intro span:nth-child(1) {
+  animation: initialEdges .2s ease-in forwards .55s;
+}
+.nav.intro span:nth-child(2) {
+  animation: initialEdges .2s ease-in forwards .35s;
+}
+.nav.intro span:nth-child(3) {
+  animation: initialEdges .2s ease-in forwards .75s;
+}
+.nav.ready span {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav {
+    --nav-spring: cubic-bezier(.22, 1.4, .36, 1);
+    transition: scale 180ms var(--nav-spring);
+  }
+  .nav:active {
+    scale: .965;
+    transition-duration: 80ms;
+  }
+  .nav.ready span {
+    transition: transform 320ms var(--nav-spring), opacity 80ms, background-color 180ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav.intro span:nth-child(n) {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.nav.open span:nth-child(n) {
+  background: #934416;
+}
+.nav.open span:nth-child(1) {
+  transform: translateY(307%) rotate(45deg);
+}
+.nav.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(.81) translateX(2.2rem);
+}
+.nav.open span:nth-child(3) {
+  transform: translateY(-307%) rotate(-45deg);
+}

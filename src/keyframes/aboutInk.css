@@ -1,0 +1,11 @@
+@keyframes aboutInk {
+  from {
+    clip-path: polygon(-1em -1em, 0 -1em, -0.5em 2em, -1em 2em);
+    filter: blur(0.06em);
+  }
+  48% { filter: blur(0.012em); }
+  to {
+    clip-path: polygon(-1em -1em, 7em -1em, 6.5em 2em, -1em 2em);
+    filter: blur(0);
+  }
+}

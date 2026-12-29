@@ -1,0 +1,19 @@
+@keyframes inkFlight {
+  0% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(var(--tilt));
+    filter: blur(0.13em);
+    animation-timing-function: cubic-bezier(0.32, 0, 0.2, 1);
+  }
+  16% { opacity: 0.65; }
+  40% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * -0.035), calc(var(--y) * -0.035)) rotate(calc(var(--tilt) * -0.12));
+    filter: blur(0.018em);
+    animation-timing-function: cubic-bezier(0.16, 0.84, 0.32, 1);
+  }
+  100% {
+    transform: none;
+    filter: blur(0);
+  }
+}

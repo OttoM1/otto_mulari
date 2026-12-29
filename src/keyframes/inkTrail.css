@@ -1,0 +1,5 @@
+@keyframes inkTrail {
+  0% { opacity: 0; scale: 0 1; }
+  20% { opacity: 0.54; scale: 1 1; }
+  53%, 100% { opacity: 0; scale: 0 0.3; }
+}

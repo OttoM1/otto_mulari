@@ -1,0 +1,105 @@
+.letter {
+  position: absolute;
+  z-index: 20;
+  top: 20svh;
+  min-height: 240px;
+  left: 7%;
+  width: min(86%, 31rem);
+  box-sizing: border-box;
+  padding: clamp(44px, 4.8svh, 46px) min(6vw, 2.4rem) 1rem;
+  color: #281e18;
+  font:
+    italic clamp(16px, 2.6svh, 21px)/1.4 'Times New Roman',
+    serif;
+  background: linear-gradient(130deg, #fffdf6, #fff5e6);
+  box-shadow:
+    0 1px 3px #4e291521,
+    2px 14px 32px -10px #68371638;
+  animation: letterIn 0.95s ease-out 0.35s both;
+}
+
+.stamp {
+  position: absolute;
+  top: 5%;
+  right: 4%;
+  width: 30%;
+  pointer-events: none;
+}
+
+.letter h2 {
+  margin: 0 0 0.2em;
+  font:
+    italic 400 min(8vw, 2.7rem)/1.15 'Cursed Parade',
+    Times,
+    serif;
+  color: black;
+}
+
+.letter a {
+  display: inline-block;
+  color: #725442;
+  text-decoration: none;
+  font-size: min(4vw, 1em);
+}
+
+.letter-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6svh;
+}
+
+.letter-actions button {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  font-family: 'BLACK HORSE', sans-serif;
+  color: #725442;
+}
+
+.letter-actions a {
+  font-family: 'BLACK HORSE', sans-serif;
+  font-size: 1.24em;
+  color: #963f18;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-actions a svg {
+    transform-origin: 50% 100%;
+    animation: sendBounce 2.2s ease-in-out 1s infinite;
+  }
+}
+
+@media (max-height: 500px) {
+  .letter {
+    top: max(56px, 9svh);
+    padding-block: 18px 6px;
+  }
+
+  .stamp {
+    width: min(27%, 96px);
+  }
+
+  .letter h2 {
+    font-size: 28px;
+  }
+
+  .letter-actions {
+    margin-top: 5svh;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .letter {
+    width: min(70%, 30rem);
+    left: max(7%, env(safe-area-inset-left));
+    top: max(60px, 15svh);
+  }
+}
+
+.letter.out {
+  pointer-events: none;
+  animation: letterIn 0.78s ease-in-out reverse both;
+}

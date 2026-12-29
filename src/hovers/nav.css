@@ -1,0 +1,15 @@
+@media (hover: hover) and (pointer: fine) {
+  .nav:hover span:first-child,
+  .nav:hover span:last-child {
+    background: rgb(219, 99, 44);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav:not(.open):hover span:first-child {
+      transform: translateX(-8%) scaleX(.86);
+    }
+    .nav:not(.open):hover span:last-child {
+      transform: translateX(8%) scaleX(.86);
+    }
+  }
+}
