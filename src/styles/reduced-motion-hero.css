@@ -1,0 +1,10 @@
+@media (prefers-reduced-motion: reduce) {
+  .hero h1,
+  .hero p,
+  .hero.away h1,
+  .hero.away p {
+    transition: none;
+    filter: none;
+    transform: none;
+  }
+}

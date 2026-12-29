@@ -1,0 +1,40 @@
+.hero h1 span,
+.hero p span[aria-hidden] {
+  position: relative;
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 {
+    --travel: 2.15em;
+    --duration: 660ms;
+  }
+
+  .hero p {
+    --travel: 1.45em;
+    --duration: 560ms;
+  }
+
+  .hero-letter {
+    --x: calc(cos(var(--angle)) * var(--travel));
+    --y: calc(sin(var(--angle)) * var(--travel));
+    --tilt: calc(sin(var(--angle)) * 14deg);
+    animation: inkFlight var(--duration) linear var(--delay) backwards;
+  }
+
+  .hero-letter::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--travel);
+    height: 0.045em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 55%, 0 100%);
+    transform-origin: left center;
+    rotate: var(--angle);
+    opacity: 0;
+    pointer-events: none;
+    animation: inkTrail var(--duration) ease-out var(--delay);
+  }
+}

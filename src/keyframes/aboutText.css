@@ -1,0 +1,10 @@
+@keyframes aboutText {
+  from {
+    transform: translateY(0.45rem);
+    filter: opacity(0) blur(3px);
+  }
+  to {
+    transform: none;
+    filter: opacity(1) blur(0);
+  }
+}

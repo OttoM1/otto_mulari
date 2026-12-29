@@ -1,0 +1,6 @@
+.works li a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: rgb(255, 198, 148);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}

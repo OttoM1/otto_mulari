@@ -1,0 +1,217 @@
+.blurfill {
+  z-index: 9998;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-y pinch-zoom;
+  padding-top: 20svh;
+  background: transparent;
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  gap: 8svh;
+  filter: none;
+  transition:
+    backdrop-filter 0.5s ease 0.9s,
+    -webkit-backdrop-filter 0.5s ease 0.9s,
+    filter 0.7s ease-in-out 0.6s;
+}
+.blurfill.in {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition-delay: 0s;
+}
+
+.blurfill::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: '';
+  background: transparent;
+  transition: background 0.7s ease-in-out 0.5s;
+  z-index: 0;
+}
+.blurfill.in::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: '';
+  background: rgb(253, 250, 244);
+  z-index: 0;
+}
+
+.blurfill :is(a, button) {
+  text-align: center;
+  font-size: calc((3.4vw + 6.3svh) / 2);
+  font-family: 'Cursed Parade', Times, serif;
+  font-style: italic;
+  color: black;
+  font-weight: lighter;
+  text-decoration: none;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  z-index: 9999;
+  text-shadow: 0 3px 7px rgba(40, 38, 37, 0.6);
+}
+
+.blurfill > button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  line-height: inherit;
+  letter-spacing: inherit;
+  padding-inline: 0;
+  align-self: center;
+  position: relative;
+  opacity: 0;
+  --travel: 0.5s;
+}
+.blurfill > button:nth-of-type(odd) {
+  transform: translateX(-2.4rem);
+}
+.blurfill > button:nth-of-type(even) {
+  transform: translateX(2.4rem);
+}
+.blurfill > button:nth-of-type(1) {
+  --delay: 0.52s;
+}
+.blurfill > button:nth-of-type(2) {
+  --delay: 0.44s;
+}
+.blurfill > button:nth-of-type(3) {
+  --delay: 0.36s;
+}
+.blurfill > button:nth-of-type(4) {
+  --delay: 0.28s;
+}
+.blurfill.in > button {
+  opacity: 1;
+  transform: none;
+}
+.blurfill.in > button:nth-of-type(1) {
+  --delay: 0.5s;
+}
+.blurfill.in > button:nth-of-type(2) {
+  --delay: 0.6s;
+}
+.blurfill.in > button:nth-of-type(3) {
+  --delay: 0.7s;
+}
+.blurfill.in > button:nth-of-type(4) {
+  --delay: 0.8s;
+}
+.blurfill:not(.in) :is(a, button) {
+  pointer-events: none;
+}
+
+.link-row {
+  position: relative;
+  width: 86%;
+  height: 18%;
+  min-height: 40px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-left: 8%;
+  margin-right: 8%;
+  align-items: flex-end;
+  text-align: center;
+  z-index: 9999;
+  padding-bottom: 12px;
+}
+
+.link-row a {
+  font-size: calc((3vw + 5.3svh) / 2);
+  font-family: 'BLACK HORSE', sans-serif;
+  font-style: italic;
+  color: black;
+  font-weight: bold;
+  text-decoration: underline;
+  opacity: 0;
+  transform: translateY(1.3em);
+  --travel: 0.45s;
+}
+
+.link-row a:nth-of-type(1) {
+  --delay: 0s;
+}
+.link-row a:nth-of-type(2) {
+  --delay: 0.12s;
+}
+.blurfill.in .link-row a {
+  opacity: 1;
+  transform: none;
+  --delay: 1s;
+}
+.blurfill.in .link-row a:nth-of-type(2) {
+  --delay: 1.08s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blurfill :is(a, button) {
+    transition:
+      transform var(--travel) ease var(--delay),
+      opacity var(--travel) ease var(--delay),
+      filter 220ms ease,
+      scale 280ms cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+
+  .blurfill:has(> .selected) :is(a, button):not(.selected) {
+    opacity: 0;
+    filter: blur(3px) opacity(0.48);
+    transition:
+      opacity 240ms ease-out,
+      filter 240ms ease-out,
+      transform 360ms ease;
+  }
+
+  .blurfill > button.selected {
+    transform: none;
+    scale: 1.16;
+    opacity: 0;
+    transition: scale 600ms cubic-bezier(0.2, 0.72, 0.24, 1);
+    animation: selectedFade 340ms ease-in 380ms backwards;
+  }
+
+  @keyframes selectedFade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  .blurfill:has(> .selected)::before {
+    transition-delay: 680ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blurfill,
+  .blurfill::before {
+    transition: none;
+  }
+}
+
+@media (max-height: 540px) {
+  .blurfill {
+    padding-top: 15svh;
+    gap: 5svh;
+  }
+
+  .link-row {
+    height: auto;
+  }
+}

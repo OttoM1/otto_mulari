@@ -1,0 +1,42 @@
+/* Safari reveals document content under its bars. Keep the UI aligned
+   with the locked viewport without a full-screen fixed layer, which
+   makes Safari retain opaque bars after the menu closes. */
+@supports (-webkit-touch-callout: none) {
+  body {
+    --top-bleed: 72px;
+    --bottom-bleed: 100px;
+    height: calc(100dvh + var(--top-bleed) + var(--bottom-bleed));
+    position: relative;
+  }
+
+  body::before {
+    position: absolute;
+    height: 100%;
+  }
+
+  #root {
+    position: absolute;
+    top: var(--top-bleed);
+    height: 100dvh;
+    z-index: 3;
+    background: transparent;
+  }
+
+  .nav {
+    margin-right: env(safe-area-inset-right);
+    margin-top: env(safe-area-inset-top);
+  }
+
+  /* Let the menu reach the artwork's edges while the body clips overflow. */
+  #root:has(.blurfill),
+  .page:has(.blurfill) {
+    display: flow-root;
+    overflow: visible;
+  }
+
+  .page > .blurfill {
+    top: calc(-1 * var(--top-bleed));
+    padding-top: calc(20svh + var(--top-bleed));
+    padding-bottom: var(--bottom-bleed);
+  }
+}

@@ -1,0 +1,4 @@
+.nav span:nth-child(1),
+.nav span:nth-child(3) {
+  background: rgb(247, 164, 86);
+}

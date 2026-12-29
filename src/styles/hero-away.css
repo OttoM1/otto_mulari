@@ -1,0 +1,19 @@
+/* Start the return as the outgoing section clears the title. */
+.hero h1,
+.hero p {
+  transition: opacity 1.25s ease-in-out, filter 1.25s ease-in-out, transform 1.25s ease-in-out;
+  transition-delay: 0.65s;
+}
+
+.hero p {
+  transition-delay: 0.88s;
+}
+
+.hero.away h1,
+.hero.away p {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(-0.4rem);
+  transition: opacity 0.7s ease, filter 0.7s ease, transform 0.7s ease;
+  pointer-events: none;
+}

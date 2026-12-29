@@ -1,0 +1,12 @@
+@keyframes workOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-0.6rem);
+    filter: blur(4px);
+  }
+}
