@@ -64,14 +64,6 @@ html[data-theme='dark'] {
     background: var(--night-accent);
   }
 
-  .nav.open:hover span,
-  .nav:hover span:nth-child(1),
-  .nav:hover span:nth-child(3) {
-    background: rgb(189, 0, 0);
-  }
-  .nav:hover span:nth-child(2) {
-    background: rgb(208, 208, 208);
-  }
   .letter > a {
     color: var(--night-text);
   }
@@ -140,7 +132,7 @@ html[data-theme='dark'] {
   }
 
   .letter {
-    background: linear-gradient(130deg, #0e0e10, #171619);
+    background: linear-gradient(130deg, #1b1b1e, #0e0e109d, #17161900, #17161900);
     box-shadow:
       0 1px 3px #0007,
       2px 14px 32px -10px #000b;

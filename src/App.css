@@ -13,4 +13,4 @@
 @import './styles/nav-colors.css';
 @import './hovers/index.css';
 @import './styles/reduced-motion-hero.css';
-@import './styles/theme.css';
+@import './dark-mode/theme.css';

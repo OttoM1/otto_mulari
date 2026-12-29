@@ -2,7 +2,7 @@
   position: absolute;
   z-index: 20;
   top: 20svh;
-  min-height: 240px;
+  min-height: 220px;
   left: 7%;
   width: min(86%, 31rem);
   box-sizing: border-box;
